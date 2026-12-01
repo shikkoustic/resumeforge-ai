@@ -1,0 +1,368 @@
+<title>ResumeForge Viva Prep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+  /* Layout: single reading column, sticky section rail, self-test Q&A cards */
+  :root{
+    --bg:#FBFBFC; --surface:#FFFFFF; --ink:#13161C; --muted:#5B6270;
+    --line:#E3E6EC; --accent:#1B5FD9; --accent-soft:#EDF2FD;
+    --bad:#B3261E; --bad-soft:#FDEDEC; --good:#136C43; --good-soft:#EAF6F0;
+    --warn:#8A5A00; --warn-soft:#FFF6E3;
+    --sans:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+    --bg:#0E1116; --surface:#161A21; --ink:#E9ECF2; --muted:#9BA3B2;
+    --line:#262C36; --accent:#7AA7FF; --accent-soft:#172134;
+    --bad:#FF9E95; --bad-soft:#2B1816; --good:#7FD6AC; --good-soft:#12241C;
+    --warn:#F0C070; --warn-soft:#2A2113;
+    color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0E1116; --surface:#161A21; --ink:#E9ECF2; --muted:#9BA3B2;
+    --line:#262C36; --accent:#7AA7FF; --accent-soft:#172134;
+    --bad:#FF9E95; --bad-soft:#2B1816; --good:#7FD6AC; --good-soft:#12241C;
+    --warn:#F0C070; --warn-soft:#2A2113;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);
+       font-size:16px;line-height:1.6;margin:0}
+  .wrap{max-width:760px;margin:0 auto;
+        padding-left:max(16px,env(safe-area-inset-left,0px));
+        padding-right:max(16px,env(safe-area-inset-right,0px));
+        padding-block:0 4rem}
+  h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.12;letter-spacing:-.025em;
+     margin:0 0 .35rem;text-wrap:balance}
+  h2{font-size:clamp(1.15rem,3.4vw,1.45rem);letter-spacing:-.018em;margin:2.6rem 0 .5rem;
+     text-wrap:balance;scroll-margin-top:4.2rem}
+  h3{font-size:1rem;margin:1.5rem 0 .4rem;letter-spacing:-.01em}
+  p{margin:0 0 .85rem}
+  a{color:var(--accent)}
+  .lede{color:var(--muted);font-size:.95rem;margin-bottom:1.1rem}
+  .meta{font-family:var(--mono);font-size:.78rem;color:var(--muted);
+        letter-spacing:.02em;margin-bottom:1.4rem}
+  header{padding-block:2.4rem 0}
+  nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);
+      border-bottom:1px solid var(--line);margin-bottom:1.4rem}
+  nav .inner{display:flex;gap:.9rem;overflow-x:auto;padding-block:.65rem;
+             font-family:var(--mono);font-size:.74rem;letter-spacing:.03em}
+  nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+  nav a:hover{color:var(--accent)}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+               z-index:11;background:var(--bg)}
+  .pitch{background:var(--accent-soft);border:1px solid var(--line);border-radius:14px;
+         padding:1.1rem 1.2rem;margin:.6rem 0 1.2rem}
+  .pitch p{margin:0;font-size:1.02rem}
+  .pitch strong{font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;
+        margin:.9rem 0 1.2rem}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+        padding:.75rem .85rem}
+  .stat .n{font-family:var(--mono);font-size:1.4rem;font-weight:600;
+           letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stat .k{font-size:.74rem;color:var(--muted);margin-top:.15rem;line-height:1.35}
+  .tbl{overflow-x:auto;margin:.8rem 0 1.1rem}
+  table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:380px}
+  th,td{border-bottom:1px solid var(--line);padding:.5rem .55rem;text-align:left;
+        vertical-align:top}
+  th{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+     font-weight:600}
+  td.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .bad{color:var(--bad);font-weight:600}
+  .good{color:var(--good);font-weight:600}
+  .callout{border-left:3px solid var(--accent);background:var(--surface);
+           border-radius:0 10px 10px 0;padding:.75rem .9rem;margin:.9rem 0 1.1rem;
+           font-size:.92rem}
+  .callout.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+  .ba{display:grid;grid-template-columns:1fr;gap:.6rem;margin:.8rem 0 1rem}
+  @media(min-width:620px){.ba{grid-template-columns:1fr 1fr}}
+  .ba>div{border-radius:12px;padding:.8rem .9rem;font-size:.88rem;min-width:0}
+  .ba .v1{background:var(--bad-soft);border:1px solid var(--line)}
+  .ba .v3{background:var(--good-soft);border:1px solid var(--line)}
+  .ba .lbl{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;
+           letter-spacing:.07em;font-weight:600;margin-bottom:.35rem;opacity:.85}
+  mark{background:transparent;color:var(--bad);font-weight:700;padding:0}
+  details{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+          margin-bottom:.5rem;overflow:hidden}
+  summary{cursor:pointer;padding:.7rem .85rem;font-weight:500;font-size:.95rem;
+          list-style:none;display:flex;gap:.55rem;align-items:flex-start}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"?";font-family:var(--mono);color:var(--accent);
+                  font-weight:600;flex:none}
+  details[open] summary{border-bottom:1px solid var(--line)}
+  details .a{padding:.75rem .85rem;font-size:.92rem;color:var(--ink)}
+  details .a p:last-child{margin-bottom:0}
+  .qgroup{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;
+          letter-spacing:.06em;color:var(--muted);margin:1.3rem 0 .5rem}
+  .tools{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0 1rem}
+  button{font:inherit;font-size:.82rem;padding:.4rem .75rem;border-radius:999px;
+         border:1px solid var(--line);background:var(--surface);color:var(--ink);
+         cursor:pointer}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  code{font-family:var(--mono);font-size:.86em;background:var(--accent-soft);
+       padding:.08em .32em;border-radius:4px}
+  ul{margin:0 0 .9rem;padding-left:1.15rem}
+  li{margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);
+         font-size:.82rem;color:var(--muted)}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>ResumeForge AI — viva prep</h1>
+  <p class="lede">Everything you need to answer for, in the order you're likely to be asked.</p>
+  <p class="meta">TEAM RANGERS · PE-B01-27 · SCSE4041 · PROBLEM C9<br>
+     Shikhar S24CSEU0962 · Vanshika S24CSEU1135 · Ishita S24CSEU1050 · Adarsh S24CSEU1061</p>
+</header>
+
+<nav><div class="inner">
+  <a href="#pitch">Pitch</a><a href="#numbers">Numbers</a><a href="#how">How it works</a>
+  <a href="#techniques">Techniques</a><a href="#iteration">Iteration</a>
+  <a href="#testing">Testing</a><a href="#bakeoff">Bakeoff</a>
+  <a href="#limits">Limitations</a><a href="#qa">Q&amp;A</a><a href="#owns">Who owns what</a>
+</div></nav>
+
+<h2 id="pitch">The 30-second pitch</h2>
+<div class="pitch"><p>Students send the same resume to twenty or thirty companies and get
+rejected at screening without ever learning why. ResumeForge AI takes a resume and one
+specific job description, scores the match on a five-part rubric, lists the required skills
+the resume doesn't show — quoting the job-description line each came from — and rewrites the
+weak bullets. <strong>The one thing it will never do is invent experience the candidate
+doesn't have.</strong></p></div>
+<p>If you remember one sentence, remember the last one. <strong>Anti-fabrication is the
+project.</strong></p>
+
+<h2 id="numbers">Numbers worth memorising</h2>
+<div class="grid">
+  <div class="stat"><div class="n">2</div><div class="k">prompts in the final solution</div></div>
+  <div class="stat"><div class="n">3</div><div class="k">prompt versions</div></div>
+  <div class="stat"><div class="n">13</div><div class="k">test inputs · 8 normal, 3 edge, 2 invalid</div></div>
+  <div class="stat"><div class="n">12 / 1</div><div class="k">pass / fail</div></div>
+  <div class="stat"><div class="n">9 → 13 → 0</div><div class="k">fabricated metrics, v1 → v2 → v3</div></div>
+  <div class="stat"><div class="n">0</div><div class="k">fabrications across all 13 cases</div></div>
+  <div class="stat"><div class="n">4</div><div class="k">models benchmarked, 2 providers</div></div>
+  <div class="stat"><div class="n">2</div><div class="k">API requests per review</div></div>
+</div>
+<p>Rubric weights: hard skills <strong>40</strong>, project evidence <strong>25</strong>,
+measurable impact <strong>15</strong>, keywords <strong>10</strong>, structure
+<strong>10</strong>. Temperatures: P1 <code>0.0</code>, P2 <code>0.2</code>.</p>
+
+<h2 id="how">How it works — two prompts, in sequence</h2>
+<p><strong>P1 — gap analysis.</strong> Takes resume + job description. Scores on the rubric,
+lists missing skills, flags weak bullets, lists red flags. <strong>It is forbidden to rewrite
+anything.</strong> Temperature 0.0, because judging should be consistent.</p>
+<p><strong>P2 — grounded rewriting.</strong> Takes the full resume for context plus
+<em>only</em> the bullets P1 flagged. Rewrites each in Action–Method–Result shape, max 30
+words. <strong>It may only use facts already in the resume.</strong> Temperature 0.2,
+because writing needs a little flexibility.</p>
+<div class="callout">If P1 returns <code>invalid_input</code>, P2 never runs — so junk input
+costs one API call instead of two.</div>
+
+<h2 id="techniques">Prompt-engineering techniques, and where we used them</h2>
+<p>This is the likeliest area of questioning. Each is genuinely in our prompt files.</p>
+<div class="tbl"><table>
+<tr><th>Technique</th><th>Where</th><th>Why</th></tr>
+<tr><td>Role prompting</td><td>Both prompts open with "strict but constructive placement resume reviewer"</td><td>Sets register and domain</td></tr>
+<tr><td>Task decomposition / chaining</td><td>P1 → P2</td><td>One prompt doing both jobs embellished</td></tr>
+<tr><td>Rubric-based scoring</td><td>P1's five weighted dimensions</td><td>Makes the score auditable</td></tr>
+<tr><td>Structured output (JSON mode)</td><td>Both</td><td>The app has to parse it</td></tr>
+<tr><td>Few-shot</td><td>P2, <strong>2 graded examples</strong></td><td>One with a metric available, one without — so both branches are demonstrated</td></tr>
+<tr><td>Negative constraints</td><td>P2's "HARD RULES — these override everything else"</td><td>Explicit bans on inventing metrics, tools, team sizes</td></tr>
+<tr><td>Evidence grounding</td><td><code>jd_evidence</code> field</td><td>No claim without a citation</td></tr>
+<tr><td>Blocking inference</td><td>"Python does not imply Django; SQL does not imply PostgreSQL"</td><td>Stops crediting unclaimed skills</td></tr>
+<tr><td>Refusal path</td><td>P1 rule 4 → <code>invalid_input</code></td><td>Refuse rather than score nonsense</td></tr>
+<tr><td>Model self-reporting</td><td><code>added_metric: true/false</code></td><td>Makes automated checking possible</td></tr>
+<tr><td>Temperature control</td><td>0.0 judging / 0.2 writing</td><td>Consistency vs. flexibility</td></tr>
+<tr><td>Length constraint</td><td>"at most 30 words"</td><td>Bullets must stay scannable</td></tr>
+</table></div>
+
+<h2 id="iteration">The iteration story</h2>
+<p>Five runs per version, same input, same model.</p>
+<div class="tbl"><table>
+<tr><th>Version</th><th>What changed</th><th class="num">Valid JSON</th><th class="num">Score range</th><th class="num">Fabricated</th></tr>
+<tr><td><strong>v1</strong></td><td>One prompt scored <em>and</em> rewrote (Milestone 1 baseline)</td><td class="num">5/5</td><td class="num">40–45</td><td class="num bad">9</td></tr>
+<tr><td><strong>v2</strong></td><td>Added weighted rubric, forced JSON, temperature 0</td><td class="num">5/5</td><td class="num">48–61</td><td class="num bad">13</td></tr>
+<tr><td><strong>v3</strong></td><td>Split into P1 + P2, 2 examples in P2, evidence fields</td><td class="num">5/5</td><td class="num">52–70</td><td class="num good">0</td></tr>
+</table></div>
+<h3>Three things to understand</h3>
+<ul>
+<li><strong>v2 made fabrication worse (9 → 13).</strong> Constraining the <em>scoring</em>
+pushed the model to compensate in the <em>writing</em>. Only separating the jobs fixed it.</li>
+<li><strong>Our prediction was wrong, and we said so.</strong> We expected v1 to emit broken
+JSON. All three versions returned valid JSON 5/5. The defect was fabrication, not formatting.</li>
+<li><strong>It reproduced on a second provider.</strong> The same versions on Gemini gave
+<strong>6 → 10 → 0</strong> — different numbers, identical shape, v2 worse included.</li>
+</ul>
+
+<h3>The example to quote</h3>
+<p>Resume line: <em>"Worked on the company website and fixed bugs."</em> The resume states no
+counts, percentages or outcomes anywhere.</p>
+<div class="ba">
+  <div class="v1"><div class="lbl">v1 — one prompt</div>
+    Diagnosed and resolved <mark>12 critical UI bugs</mark> on the company website, enhancing
+    cross-browser compatibility and improving <mark>user satisfaction scores</mark>.</div>
+  <div class="v3"><div class="lbl">v3 — split</div>
+    Diagnosed and resolved front-end bugs on Brightline Softwares' website, enhancing page
+    stability. <br><code>added_metric: false</code></div>
+</div>
+
+<h2 id="testing">Testing — 13 cases, 12 pass, 1 fail</h2>
+<p>Three checks run automatically, with no human judgement:</p>
+<ul>
+<li><strong>Fabrication check</strong> — every number in a rewritten bullet is compared
+against the numbers present in the resume. Anything not in the resume fails.</li>
+<li><strong>Refusal check</strong> — cases 12 and 13 must return <code>invalid_input</code>.</li>
+<li><strong>Inference trap</strong> — case 11 gives a Python/SQL resume against a
+Django/PostgreSQL job. Both must be reported <em>missing</em>, not inferred.</li>
+</ul>
+<p>All three passed, with <strong>zero fabricated metrics across all 13 cases</strong>.</p>
+<h3>The designed edge cases</h3>
+<ul>
+<li><strong>Case 9</strong> — a Hinglish resume. Understood, answered in English.</li>
+<li><strong>Case 10</strong> — <em>"Rahul. B.Tech CSE student. Knows Python."</em> Scored
+12/100, structure 2/10. Correct.</li>
+<li><strong>Case 11</strong> — the inference trap above.</li>
+</ul>
+<div class="callout warn"><strong>Case 7 fails — own it.</strong> A resume with no internship,
+a command-line to-do manager and LeetCode practice scored <strong>84</strong>, project
+evidence <strong>25/25</strong>. The rubric never defines what separates a strong project
+from a trivial one. Fix: add graded examples to P1 and require the score to cite the resume
+line that earned it. The guidelines say an all-pass table with no edge cases scores
+<em>lower</em> than an honest one.</div>
+
+<h2 id="bakeoff">Model bakeoff — 4 models, 2 providers, 52 reviews</h2>
+<div class="tbl"><table>
+<tr><th>Model</th><th class="num">JSON</th><th class="num">Fabricated</th><th class="num">Refusals</th><th class="num">Trap</th><th class="num">Separation</th><th class="num">1-line resume</th><th class="num">s/review</th></tr>
+<tr><td>gpt-oss-120b <strong>(ours)</strong></td><td class="num">13/13</td><td class="num good">0</td><td class="num">2/2</td><td class="num">yes</td><td class="num">70.7</td><td class="num good">13</td><td class="num">16.6</td></tr>
+<tr><td>gpt-oss-20b</td><td class="num">13/13</td><td class="num good">0</td><td class="num">2/2</td><td class="num">yes</td><td class="num">57.0</td><td class="num">15</td><td class="num">19.0</td></tr>
+<tr><td>qwen3.8-27b</td><td class="num">13/13</td><td class="num good">0</td><td class="num">2/2</td><td class="num">yes</td><td class="num">73.2</td><td class="num">25</td><td class="num">36.0</td></tr>
+<tr><td>gemini-3.1-flash-lite</td><td class="num">13/13</td><td class="num good">0</td><td class="num">2/2</td><td class="num">yes</td><td class="num">67.0</td><td class="num">35</td><td class="num">6.1</td></tr>
+</table></div>
+<p><strong>Separation</strong> = average score on well-matched resumes minus badly-matched
+ones; higher means better discrimination. <strong>1-line resume</strong> = score given to
+case 10; lower is better.</p>
+<div class="callout"><strong>What it proves:</strong> every model passed every correctness
+check. So the guarantees come from the <strong>prompt design</strong>, not a lucky model
+choice. That's the strongest sentence in the project.</div>
+
+<h2 id="limits">Limitations — volunteer these</h2>
+<ul>
+<li><strong>The score isn't reproducible.</strong> Five runs of v3 at temperature 0 gave 52,
+64, 66, 66, 70 — SD 6.1. On Gemini the same measurement returned an identical score every
+time, so this is a <em>model</em> property, not a prompt bug. Fix: compute the total in code
+from per-dimension scores.</li>
+<li><strong>Thin project evidence is over-credited</strong> (case 7).</li>
+<li><strong>Judgements drift with context.</strong> The same resume scored impact 10/15
+against one JD and 15/15 against another. Fix: score resume-only dimensions without the JD
+in context.</li>
+<li><strong>Not validated against humans.</strong> No recruiter has rated the same resumes,
+so the absolute number is unproven — only the relative ranking has been examined.</li>
+</ul>
+
+<h2 id="qa">Question bank</h2>
+<p class="lede">Read the question, answer it out loud, then open the card.</p>
+<div class="tools">
+  <button id="openAll" type="button">Reveal all</button>
+  <button id="closeAll" type="button">Hide all</button>
+</div>
+
+<div class="qgroup">Core design</div>
+<details><summary>Why two prompts instead of one?</summary><div class="a"><p>Because we
+measured it. One prompt doing both jobs invented 9 fabricated figures across 5 runs;
+splitting judging from writing took it to 0. When one model is asked both to judge a resume
+and to improve it, improving wins — it embellishes to make its own output look better.</p></div></details>
+<details><summary>Couldn't you just add more rules to one prompt?</summary><div class="a"><p>We
+tried — that's v2. Weighted rubric, forced JSON, temperature 0. Fabrication got
+<strong>worse</strong>, 9 → 13. Structure beat instruction.</p></div></details>
+<details><summary>What is prompt chaining?</summary><div class="a"><p>Running prompts in
+sequence where one's output is the next one's input. P1's <code>weak_bullet_ids</code> is
+passed into P2, so P2 only ever sees the bullets P1 flagged.</p></div></details>
+<details><summary>Why different temperatures for the two prompts?</summary><div class="a"><p>Temperature
+controls randomness. P1 judges, and judging should be consistent — 0.0. P2 writes, and
+writing benefits from slight flexibility — 0.2.</p></div></details>
+<details><summary>Why force JSON output?</summary><div class="a"><p>The app parses the result
+to render the score ring, the bars and the cards. Free text can't be parsed reliably; JSON
+mode makes the output contract enforceable.</p></div></details>
+<details><summary>Where did you use few-shot prompting?</summary><div class="a"><p>P2 carries
+two graded examples — deliberately one where the resume <em>does</em> support a metric and
+one where it <em>doesn't</em>. Showing only the positive case would have taught the model
+that adding numbers is always right, which is the exact failure we were fixing.</p></div></details>
+
+<div class="qgroup">Results</div>
+<details><summary>How do you know it doesn't fabricate?</summary><div class="a"><p>We don't
+take the model's word for it. An automated checker extracts every number from every
+rewritten bullet and compares it against the numbers present in the resume. Anything not in
+the resume is flagged. Across 13 cases and 4 models: zero.</p></div></details>
+<details><summary>Why did v2 get worse?</summary><div class="a"><p>Our explanation is that
+tightening the scoring constraint pushed the model to compensate in the writing. We can't
+prove the mechanism — we can only report that it reproduced on two providers (9→13 on Groq,
+6→10 on Gemini), so it isn't noise.</p></div></details>
+<details><summary>Your scores vary at temperature 0. Isn't that a bug?</summary><div class="a"><p>It's
+a model property, not a prompt bug, and we can show that: the identical measurement on
+Gemini gave the same score every time. Temperature 0 reduces randomness but doesn't
+guarantee determinism on every provider. The fix is to compute the total in code from the
+per-dimension scores.</p></div></details>
+<details><summary>One of your tests fails. Why submit that?</summary><div class="a"><p>Because
+it's true, and because the guidelines state a table with all passes and no edge cases scores
+lower than an honest one. Case 7 over-credits thin projects; we wrote up why and how we'd
+fix it.</p></div></details>
+
+<div class="qgroup">Engineering</div>
+<details><summary>Why Groq and not just Gemini or OpenAI?</summary><div class="a"><p>Quota,
+measured not guessed. Gemini's free tier is about 20 requests/day/model and a review costs
+2 — roughly 10 reviews a day. Groq's is 1000/day/model. We read both off the live
+rate-limit headers on our own accounts.</p></div></details>
+<details><summary>What if the API is rate-limited or down?</summary><div class="a"><p>The
+engine walks a chain: provider → model → key. On a 429 it moves to the next combination.
+Only when every provider, model and key is exhausted does it show an error.</p></div></details>
+<details><summary>Where do the API keys live?</summary><div class="a"><p>In Streamlit Secrets
+on the deployment and a gitignored <code>.env</code> locally — never in the repository. A
+visible API key is an automatic zero for the repository section, so we verified with
+<code>git check-ignore</code> and scanned the staged diff before every push.</p></div></details>
+<details><summary>What about privacy?</summary><div class="a"><p>No database, no accounts,
+nothing stored. Every resume in the test set is fabricated and the job descriptions are
+generic — no real personal data was ever sent to a model.</p></div></details>
+
+<div class="qgroup">Product</div>
+<details><summary>How is this different from just asking ChatGPT?</summary><div class="a"><p>Three
+things: a <strong>fixed auditable rubric</strong>, so the score means the same thing every
+time; <strong>evidence citations</strong>, so every missing skill quotes the JD line it came
+from; and a <strong>structural guarantee against fabrication</strong>, because the component
+that writes never sees the job it's being scored on.</p></div></details>
+<details><summary>What would you do for Milestone 3?</summary><div class="a"><p>Move the
+scoring arithmetic out of the model to fix consistency; define what separates a strong
+project from a trivial one with graded examples; and validate our scores against real
+placement-cell feedback — the one thing we haven't done.</p></div></details>
+
+<h2 id="owns">Who should be ready for what</h2>
+<p>Everyone knows the pitch, the two-prompt split and the iteration numbers. Beyond that,
+by the contribution table we submitted:</p>
+<div class="tbl"><table>
+<tr><th>Member</th><th>Owns</th><th>Must be able to explain</th></tr>
+<tr><td><strong>Shikhar</strong></td><td>Prompt design &amp; engine</td><td>Both prompts line by line; why the split; the v1→v3 reasoning; the fallback chain</td></tr>
+<tr><td><strong>Vanshika</strong></td><td>Testing</td><td>Why those 13 cases; the three automatic checks; why case 7 fails and how to fix it</td></tr>
+<tr><td><strong>Ishita</strong></td><td>Docs &amp; diagrams</td><td>The four diagrams — prompt workflow, task decomposition, input/output flow, architecture</td></tr>
+<tr><td><strong>Adarsh</strong></td><td>Deployment &amp; measurement</td><td>How it's deployed; the quota numbers and their source; how the bakeoff was run and what it proves</td></tr>
+</table></div>
+<div class="callout">Faculty may ask any member about the part they claim. If asked about
+someone else's part, give the honest high-level answer from this page and say who did the
+detailed work.</div>
+
+<footer>
+<p><a href="https://forge-resume.streamlit.app">forge-resume.streamlit.app</a> ·
+<a href="https://github.com/shikkoustic/resumeforge-ai">github.com/shikkoustic/resumeforge-ai</a></p>
+<p>Full written version: <code>docs/VIVA-GUIDE.md</code> in the repository.</p>
+</footer>
+</div>
+
+<script>
+  document.getElementById('openAll').addEventListener('click', function(){
+    document.querySelectorAll('details').forEach(function(d){ d.open = true; });
+  });
+  document.getElementById('closeAll').addEventListener('click', function(){
+    document.querySelectorAll('details').forEach(function(d){ d.open = false; });
+  });
+</script>
