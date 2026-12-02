@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from datetime import date
 from pathlib import Path
 
 from google import genai
@@ -182,10 +183,11 @@ def _call(system: str, user: str, temperature: float, client=None) -> tuple[dict
 def run_p1(resume_text: str, job_description: str, client=None) -> dict:
     """Step 1 — gap analysis and scoring."""
     p = prompt_loader.load(prompt_loader.P1)
+    system = f"{p['system']}\n\nCURRENT DATE: {date.today().strftime('%B %d, %Y')}."
     user = p["user_template"].format(
         resume_text=resume_text, job_description=job_description
     )
-    parsed, _ = _call(p["system"], user, temperature=0.0, client=client)
+    parsed, _ = _call(system, user, temperature=0.0, client=client)
     return parsed
 
 
