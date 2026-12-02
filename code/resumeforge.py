@@ -66,7 +66,27 @@ def _api_keys(provider: str) -> list[str]:
 
 def _is_quota_error(exc: Exception) -> bool:
     text = str(exc)
-    return "429" in text or "RESOURCE_EXHAUSTED" in text or "rate_limit" in text.lower()
+    low = text.lower()
+    return (
+        "429" in text
+        or "RESOURCE_EXHAUSTED" in text
+        or "rate_limit" in low
+    )
+
+
+def _is_transient_model_error(exc: Exception) -> bool:
+    """Model/server-side outages (503 high demand, 5xx) where switching model/provider helps."""
+    text = str(exc)
+    low = text.lower()
+    return (
+        "503" in text
+        or "500" in text
+        or "502" in text
+        or "504" in text
+        or "UNAVAILABLE" in text
+        or "overloaded" in low
+        or "high demand" in low
+    )
 
 
 class AllQuotaExhausted(RuntimeError):
@@ -164,10 +184,15 @@ def _call(system: str, user: str, temperature: float, client=None) -> tuple[dict
                 raw = _CALLERS[provider](key, model, system, user, temperature)
                 return _parse_json(raw), raw
             except Exception as exc:
-                if not _is_quota_error(exc):
-                    raise
-                last_error = exc
-                continue
+                if _is_transient_model_error(exc):
+                    # Model/server outage (e.g. 503 UNAVAILABLE): skip remaining keys on this
+                    # model and move directly to the next model/provider in the chain.
+                    last_error = exc
+                    break
+                if _is_quota_error(exc):
+                    last_error = exc
+                    continue
+                raise
 
     if tried == 0:
         raise ConfigError(
