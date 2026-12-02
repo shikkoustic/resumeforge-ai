@@ -18,16 +18,15 @@ from google.genai import types
 
 import prompt_loader
 
-# Two providers, walked in order. Groq is primary: measured on this account it allows
-# 1000 requests/day per model against Gemini's ~20, and a review costs two requests.
-# Gemini stays behind it as a second source. Measured 21 Nov 2026.
+# Two providers, walked in order. Gemini is primary, with Groq as fallback if all
+# Gemini keys/models hit their rate limit.
 #
 # Each entry is (provider, model).
 DEFAULT_MODEL_CHAIN = [
-    ("groq", "openai/gpt-oss-120b"),
-    ("groq", "qwen/qwen3.8-27b"),
     ("gemini", "models/gemini-3.1-flash-lite"),
     ("gemini", "gemini-2.5-flash"),
+    ("groq", "openai/gpt-oss-120b"),
+    ("groq", "qwen/qwen3.8-27b"),
 ]
 
 
@@ -176,7 +175,7 @@ def _call(system: str, user: str, temperature: float, client=None) -> tuple[dict
         )
     raise AllQuotaExhausted(
         "Every configured provider, model and key is rate limited right now. Add your own "
-        f"key in the sidebar to continue. (last error: {last_error})"
+        f"key in the 'Use your own API key' section below to continue. (last error: {last_error})"
     )
 
 

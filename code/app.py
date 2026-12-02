@@ -34,10 +34,6 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Copy recognised secrets into the environment. This must run AFTER set_page_config:
-# touching st.secrets is a Streamlit command, and when no secrets file exists it emits
-# an error element, which then makes set_page_config "not the first command" and the
-# whole page fails. On Streamlit Cloud secrets always exist, so this only bit locally.
 _secrets_exist = any(
     (Path(p) / ".streamlit" / "secrets.toml").exists()
     for p in (Path.home(), Path(__file__).resolve().parent,
@@ -434,7 +430,7 @@ elif st.session_state.current_page == "analyze":
             st.json(result)
 
     # Optional API key expander (keeps the UI sidebar-free while allowing a custom key).
-    # The app runs Groq first and Gemini as a fallback, so accept either and route by
+    # The app runs Gemini first and Groq as a fallback, so accept either and route by
     # key format: Groq keys start with "gsk_".
     with st.expander("⚙️ Use your own API key (optional)", expanded=False):
         st.caption(

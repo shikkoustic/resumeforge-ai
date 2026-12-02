@@ -1128,28 +1128,44 @@ CSS = """
   [data-testid="stTextArea"], [data-testid="stTextInput"] {
     width: 100% !important;
   }
-  [data-testid="stTextArea"] > div, [data-testid="stTextInput"] > div {
+  [data-testid="stTextArea"] > div,
+  [data-testid="stTextInput"] > div,
+  [data-testid="stTextArea"] [data-baseweb="textarea"],
+  [data-testid="stTextInput"] [data-baseweb="base-input"] {
     width: 100% !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
   }
   [data-testid="stTextArea"] textarea, [data-testid="stTextInput"] input {
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
-    background: rgba(255, 255, 255, 0.82) !important;
-    backdrop-filter: blur(20px) !important;
-    -webkit-backdrop-filter: blur(20px) !important;
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
     border: 1px solid rgba(0, 113, 227, 0.16) !important;
     border-radius: 16px !important;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif !important;
     font-size: 0.92rem !important;
     line-height: 1.55 !important;
-    color: var(--apple-text-primary) !important;
+    color: #1D1D1F !important;
+    -webkit-text-fill-color: #1D1D1F !important;
+    caret-color: #0071E3 !important;
     padding: 1rem 1.2rem !important;
     box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.02), 0 2px 8px rgba(0, 113, 227, 0.03) !important;
     transition: all 0.25s var(--apple-ease) !important;
   }
+  [data-testid="stTextArea"] textarea::placeholder,
+  [data-testid="stTextInput"] input::placeholder,
+  [data-testid="stTextArea"] textarea::-webkit-input-placeholder,
+  [data-testid="stTextInput"] input::-webkit-input-placeholder {
+    color: #86868B !important;
+    -webkit-text-fill-color: #86868B !important;
+    opacity: 1 !important;
+  }
   [data-testid="stTextArea"] textarea:focus, [data-testid="stTextInput"] input:focus {
     background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
     border-color: var(--apple-blue) !important;
     box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.16), 0 8px 24px rgba(0, 113, 227, 0.08) !important;
     outline: none !important;
@@ -1203,9 +1219,7 @@ CSS = """
 
   /* File Uploader */
   [data-testid="stFileUploader"] {
-    background: rgba(255, 255, 255, 0.65) !important;
-    backdrop-filter: blur(16px) !important;
-    -webkit-backdrop-filter: blur(16px) !important;
+    background: #FFFFFF !important;
     border: 1.5px dashed rgba(0, 113, 227, 0.26) !important;
     border-radius: 16px !important;
     padding: 0.85rem !important;
@@ -1213,9 +1227,33 @@ CSS = """
     width: 100% !important;
   }
   [data-testid="stFileUploader"]:hover {
-    background: rgba(255, 255, 255, 0.88) !important;
+    background: #FFFFFF !important;
     border-color: var(--apple-blue) !important;
     box-shadow: 0 6px 20px rgba(0, 113, 227, 0.08) !important;
+  }
+  [data-testid="stFileUploaderDropzone"] {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #1D1D1F !important;
+    border: none !important;
+  }
+  [data-testid="stFileUploaderDropzone"] span,
+  [data-testid="stFileUploaderDropzoneInstructions"] span {
+    color: #1D1D1F !important;
+  }
+  [data-testid="stFileUploaderDropzone"] small,
+  [data-testid="stFileUploaderDropzoneInstructions"] small {
+    color: #6E6E73 !important;
+  }
+  [data-testid="stFileUploaderDropzone"] svg {
+    color: #0071E3 !important;
+    fill: #0071E3 !important;
+  }
+  [data-testid="stFileUploaderDropzone"] button {
+    background: rgba(0, 113, 227, 0.08) !important;
+    color: #0071E3 !important;
+    border: 1px solid rgba(0, 113, 227, 0.22) !important;
+    border-radius: 980px !important;
   }
 
   /* Apple Primary Pill Button */
@@ -1283,12 +1321,17 @@ CSS = """
   }
 
   [data-testid="stExpander"] {
-    background: rgba(255, 255, 255, 0.72) !important;
+    background: rgba(255, 255, 255, 0.85) !important;
     backdrop-filter: blur(20px) !important;
     -webkit-backdrop-filter: blur(20px) !important;
     border: 1px solid rgba(0, 0, 0, 0.07) !important;
     border-radius: 18px !important;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03) !important;
+    color: #1D1D1F !important;
+  }
+  [data-testid="stExpander"] summary,
+  [data-testid="stExpander"] summary p {
+    color: #1D1D1F !important;
   }
 
   ::-webkit-scrollbar {
