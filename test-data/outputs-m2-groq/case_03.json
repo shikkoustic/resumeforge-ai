@@ -1,0 +1,48 @@
+{
+  "case": {
+    "no": 3,
+    "type": "Normal",
+    "resume": "resume_E_data_analyst.txt",
+    "jd": "jd_data_analyst.txt",
+    "short_input": "Data analyst resume vs Data Analyst JD",
+    "expected": "High score; strong hard-skill and impact marks"
+  },
+  "result": {
+    "analysis": {
+      "status": "ok",
+      "match_score": 97,
+      "score_breakdown": {
+        "hard_skills": 40,
+        "project_evidence": 25,
+        "measurable_impact": 15,
+        "keywords": 8,
+        "structure": 9
+      },
+      "score_reason": "Strong alignment on core hard skills, relevant projects/internship, and measurable impact. Minor gaps in specific sub\u2011skills (joins/window functions, Power BI, pivot tables, lookups) and a few missing role\u2011specific keywords reduce keyword score slightly.",
+      "missing_skills": [
+        {
+          "skill": "joins, window functions and aggregation",
+          "jd_evidence": "Strong SQL, including joins, window functions and aggregation"
+        },
+        {
+          "skill": "Power BI",
+          "jd_evidence": "Experience building dashboards in Tableau or Power BI"
+        },
+        {
+          "skill": "pivot tables",
+          "jd_evidence": "Advanced Excel including pivot tables and lookups"
+        },
+        {
+          "skill": "lookups",
+          "jd_evidence": "Advanced Excel including pivot tables and lookups"
+        }
+      ],
+      "weak_bullet_ids": [],
+      "red_flags": []
+    },
+    "rewrites": [],
+    "invalid": false
+  },
+  "auto_verdict": "REVIEW",
+  "auto_note": "score 92; hard skills 40/40 and impact 15/15; only the stakeholder-communication requirement missing"
+}

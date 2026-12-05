@@ -10,48 +10,56 @@
   "result": {
     "analysis": {
       "status": "ok",
-      "match_score": 59,
+      "match_score": 52,
       "score_breakdown": {
         "hard_skills": 20,
-        "project_evidence": 20,
-        "measurable_impact": 8,
-        "keywords": 4,
-        "structure": 7
+        "project_evidence": 15,
+        "measurable_impact": 7,
+        "keywords": 5,
+        "structure": 5
       },
-      "score_reason": "Partial alignment: core JavaScript/React skills present, but key requirements like TypeScript, REST integration details, responsive CSS, and unit testing are missing. Projects show relevance but limited measurable outcomes and keyword coverage.",
+      "score_reason": "The candidate has core React and JavaScript skills but lacks specific requirements like TypeScript, CSS, and testing frameworks, and the resume content is informal and lacks professional depth.",
       "missing_skills": [
         {
-          "skill": "Experience with TypeScript in a real project",
+          "skill": "TypeScript",
           "jd_evidence": "Experience with TypeScript in a real project"
         },
         {
-          "skill": "Familiarity with REST API integration and handling asynchronous state",
-          "jd_evidence": "Familiarity with REST API integration and handling asynchronous state"
-        },
-        {
-          "skill": "Working knowledge of responsive CSS and cross-browser testing",
+          "skill": "CSS",
           "jd_evidence": "Working knowledge of responsive CSS and cross-browser testing"
         },
         {
-          "skill": "Exposure to unit testing with Jest or a similar framework",
+          "skill": "Unit Testing (Jest)",
           "jd_evidence": "Exposure to unit testing with Jest or a similar framework"
         }
       ],
       "weak_bullet_ids": [
         {
-          "original": "Intern, Softcore Solutions, June 2025 - July 2025 - Company ke backend pe kaam kiya, mostly APIs banayi aur bugs fix kiye.",
-          "problem": "Vague description; lacks specific technologies, responsibilities, and measurable impact."
+          "original": "Maine ek e-commerce website banayi thi React aur Node.js use karke, jisme payment gateway bhi integrate kiya tha.",
+          "problem": "Informal language (Hinglish) used instead of professional English."
+        },
+        {
+          "original": "Company ke backend pe kaam kiya, mostly APIs banayi aur bugs fix kiye.",
+          "problem": "Vague description lacking technical depth and professional tone."
         }
       ],
       "red_flags": [
-        "Resume mixes Hindi and English, which may affect ATS parsing"
+        "Use of informal language (Hinglish) in project descriptions",
+        "Lack of professional formatting and bullet point consistency",
+        "Missing critical frontend requirements like TypeScript and CSS"
       ]
     },
     "rewrites": [
       {
-        "original": "Intern, Softcore Solutions, June 2025 - July 2025 - Company ke backend pe kaam kiya, mostly APIs banayi aur bugs fix kiye.",
-        "improved": "Developed and refined RESTful APIs using Node.js/Express and resolved backend bugs, enhancing system stability during the two\u2011month internship.",
-        "why_better": "Uses specific technologies (Node.js/Express), stronger action verbs, and a clear outcome (enhanced stability) without adding unsupported metrics.",
+        "original": "Maine ek e-commerce website banayi thi React aur Node.js use karke, jisme payment gateway bhi integrate kiya tha.",
+        "improved": "Developed a full-stack e-commerce website using React and Node.js, featuring an integrated payment gateway for secure transactions.",
+        "why_better": "Converts informal Hinglish to professional English and highlights the technical stack and functionality.",
+        "added_metric": false
+      },
+      {
+        "original": "Company ke backend pe kaam kiya, mostly APIs banayi aur bugs fix kiye.",
+        "improved": "Contributed to backend development at Softcore Solutions by designing RESTful APIs and resolving critical system bugs.",
+        "why_better": "Uses professional terminology like 'RESTful APIs' and 'resolving critical system bugs' to replace vague descriptions.",
         "added_metric": false
       }
     ],

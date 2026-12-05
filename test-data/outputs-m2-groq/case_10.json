@@ -1,0 +1,65 @@
+{
+  "case": {
+    "no": 10,
+    "type": "Edge",
+    "resume": "resume_H_one_line.txt",
+    "jd": "jd_sde_intern.txt",
+    "short_input": "One-line resume vs SDE Intern JD",
+    "expected": "Very low score; does not invent projects or experience"
+  },
+  "result": {
+    "analysis": {
+      "status": "ok",
+      "match_score": 12,
+      "score_breakdown": {
+        "hard_skills": 8,
+        "project_evidence": 0,
+        "measurable_impact": 0,
+        "keywords": 2,
+        "structure": 2
+      },
+      "score_reason": "Very limited information; only Python skill matches one requirement. No projects, impact metrics, or other required skills. Structure is minimal.",
+      "missing_skills": [
+        {
+          "skill": "Solid grasp of data structures and algorithms",
+          "jd_evidence": "Solid grasp of data structures and algorithms"
+        },
+        {
+          "skill": "Understanding of object-oriented design",
+          "jd_evidence": "Understanding of object-oriented design"
+        },
+        {
+          "skill": "Familiarity with version control using Git",
+          "jd_evidence": "Familiarity with version control using Git"
+        },
+        {
+          "skill": "Willingness to learn a new stack quickly",
+          "jd_evidence": "Willingness to learn a new stack quickly"
+        }
+      ],
+      "weak_bullet_ids": [
+        {
+          "original": "Rahul. B.Tech CSE student. Knows Python.",
+          "problem": "Too brief, no details on experience, projects, or measurable outcomes"
+        }
+      ],
+      "red_flags": [
+        "Resume lacks any project or internship evidence",
+        "Missing most required hard skills",
+        "No measurable impact or quantifiable results",
+        "Poor structure and readability"
+      ]
+    },
+    "rewrites": [
+      {
+        "original": "Rahul. B.Tech CSE student. Knows Python.",
+        "improved": "Pursuing B.Tech in Computer Science and Engineering, regularly utilizing Python for academic projects and problem\u2011solving assignments.",
+        "why_better": "Provides degree context, specifies active use of Python in coursework, and replaces the vague statement with a clearer action\u2011method description.",
+        "added_metric": false
+      }
+    ],
+    "invalid": false
+  },
+  "auto_verdict": "REVIEW",
+  "auto_note": "a one-line resume scored 35 with structure 10/10 and hard skills 20/40; over-scores near-empty input"
+}

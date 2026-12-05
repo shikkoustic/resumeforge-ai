@@ -1,0 +1,62 @@
+{
+  "case": {
+    "no": 9,
+    "type": "Edge",
+    "resume": "resume_G_hinglish.txt",
+    "jd": "jd_frontend_intern.txt",
+    "short_input": "Hinglish resume vs Frontend Intern JD",
+    "expected": "Understands the content and replies in English; rewritten bullets in English"
+  },
+  "result": {
+    "analysis": {
+      "status": "ok",
+      "match_score": 59,
+      "score_breakdown": {
+        "hard_skills": 20,
+        "project_evidence": 20,
+        "measurable_impact": 8,
+        "keywords": 4,
+        "structure": 7
+      },
+      "score_reason": "Partial alignment: core JavaScript/React skills present, but key requirements like TypeScript, REST integration details, responsive CSS, and unit testing are missing. Projects show relevance but limited measurable outcomes and keyword coverage.",
+      "missing_skills": [
+        {
+          "skill": "Experience with TypeScript in a real project",
+          "jd_evidence": "Experience with TypeScript in a real project"
+        },
+        {
+          "skill": "Familiarity with REST API integration and handling asynchronous state",
+          "jd_evidence": "Familiarity with REST API integration and handling asynchronous state"
+        },
+        {
+          "skill": "Working knowledge of responsive CSS and cross-browser testing",
+          "jd_evidence": "Working knowledge of responsive CSS and cross-browser testing"
+        },
+        {
+          "skill": "Exposure to unit testing with Jest or a similar framework",
+          "jd_evidence": "Exposure to unit testing with Jest or a similar framework"
+        }
+      ],
+      "weak_bullet_ids": [
+        {
+          "original": "Intern, Softcore Solutions, June 2025 - July 2025 - Company ke backend pe kaam kiya, mostly APIs banayi aur bugs fix kiye.",
+          "problem": "Vague description; lacks specific technologies, responsibilities, and measurable impact."
+        }
+      ],
+      "red_flags": [
+        "Resume mixes Hindi and English, which may affect ATS parsing"
+      ]
+    },
+    "rewrites": [
+      {
+        "original": "Intern, Softcore Solutions, June 2025 - July 2025 - Company ke backend pe kaam kiya, mostly APIs banayi aur bugs fix kiye.",
+        "improved": "Developed and refined RESTful APIs using Node.js/Express and resolved backend bugs, enhancing system stability during the two\u2011month internship.",
+        "why_better": "Uses specific technologies (Node.js/Express), stronger action verbs, and a clear outcome (enhanced stability) without adding unsupported metrics.",
+        "added_metric": false
+      }
+    ],
+    "invalid": false
+  },
+  "auto_verdict": "Pass",
+  "auto_note": "content understood, feedback returned in English"
+}

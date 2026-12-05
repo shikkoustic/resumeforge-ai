@@ -10,49 +10,53 @@
   "result": {
     "analysis": {
       "status": "ok",
-      "match_score": 84,
+      "match_score": 65,
       "score_breakdown": {
         "hard_skills": 30,
-        "project_evidence": 25,
-        "measurable_impact": 15,
-        "keywords": 6,
-        "structure": 8
+        "project_evidence": 15,
+        "measurable_impact": 5,
+        "keywords": 8,
+        "structure": 7
       },
-      "score_reason": "Resume covers most required hard skills, provides a relevant Java project and a measurable LeetCode count, but lacks explicit OOP design mention and many role\u2011specific keywords; structure is concise but could be richer.",
+      "score_reason": "The candidate meets core technical requirements like Java and DSA, but lacks evidence of object-oriented design application and professional experience. The resume is brief but lacks depth in project descriptions.",
       "missing_skills": [
         {
-          "skill": "Understanding of object-oriented design",
+          "skill": "Object-oriented design",
           "jd_evidence": "Understanding of object-oriented design"
         }
       ],
       "weak_bullet_ids": [
         {
-          "original": "- Built a command line to-do manager in Java with file persistence.",
-          "problem": "No measurable impact or outcome described."
+          "original": "Built a command line to-do manager in Java with file persistence.",
+          "problem": "Lacks technical depth; does not mention specific design patterns or libraries used."
         },
         {
-          "original": "Volunteer, Technical Fest",
-          "problem": "Vague responsibility; lacks relevance to software development role."
+          "original": "Solved 300 problems on LeetCode, mostly arrays and dynamic programming.",
+          "problem": "Vague; does not specify contest ratings or specific achievements in competitive programming."
         }
       ],
-      "red_flags": []
+      "red_flags": [
+        "Lack of professional experience or internships",
+        "Limited project scope for an SDE role",
+        "No mention of testing frameworks or code review experience"
+      ]
     },
     "rewrites": [
       {
-        "original": "- Built a command line to-do manager in Java with file persistence.",
-        "improved": "Developed a Java command\u2011line to\u2011do manager that persistently stores tasks in files.",
-        "why_better": "Uses a stronger verb and clearly describes the functionality created, aligning with software development skills.",
+        "original": "Built a command line to-do manager in Java with file persistence.",
+        "improved": "Engineered a Java-based command line to-do manager, implementing file I/O operations to ensure persistent data storage across sessions.",
+        "why_better": "Replaces the generic 'built' with 'engineered' and clarifies the technical implementation of file persistence.",
         "added_metric": false
       },
       {
-        "original": "Volunteer, Technical Fest",
-        "improved": "Volunteered to support technical fest operations, assisting with event logistics and technical setup.",
-        "why_better": "Specifies the actions taken and ties the experience to relevant technical responsibilities.",
+        "original": "Solved 300 problems on LeetCode, mostly arrays and dynamic programming.",
+        "improved": "Solved 300+ algorithmic problems on LeetCode, focusing on optimizing solutions for array manipulation and dynamic programming challenges.",
+        "why_better": "Uses stronger action verbs and highlights the focus on optimization within the specified problem domains.",
         "added_metric": false
       }
     ],
     "invalid": false
   },
   "auto_verdict": "REVIEW",
-  "auto_note": "score 65; credits DSA work, flags the absent internship"
+  "auto_note": "score 65, 1 missing, 2 rewrites"
 }

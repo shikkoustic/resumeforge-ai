@@ -12,69 +12,53 @@
       "status": "ok",
       "match_score": 35,
       "score_breakdown": {
-        "hard_skills": 10,
-        "project_evidence": 0,
-        "measurable_impact": 15,
-        "keywords": 2,
-        "structure": 8
+        "hard_skills": 15,
+        "project_evidence": 5,
+        "measurable_impact": 5,
+        "keywords": 5,
+        "structure": 5
       },
-      "score_reason": "Resume meets only basic Python requirement; lacks data structures, OOP, Git, and software\u2011focused projects. Some measurable impact present, but overall relevance to software role is low.",
+      "score_reason": "The candidate is a Mechanical Engineering student applying for a Software Development role with minimal relevant software experience or technical projects.",
       "missing_skills": [
         {
-          "skill": "Solid grasp of data structures and algorithms",
+          "skill": "Data structures and algorithms",
           "jd_evidence": "Solid grasp of data structures and algorithms"
         },
         {
-          "skill": "Understanding of object-oriented design",
+          "skill": "Java or C++",
+          "jd_evidence": "Proficiency in at least one of Java, C++ or Python"
+        },
+        {
+          "skill": "Object-oriented design",
           "jd_evidence": "Understanding of object-oriented design"
         },
         {
-          "skill": "Familiarity with version control using Git",
+          "skill": "Git",
           "jd_evidence": "Familiarity with version control using Git"
         }
       ],
       "weak_bullet_ids": [
         {
-          "original": "Designed a go-kart chassis in SolidWorks, reduced weight by 12% against the previous year's frame.",
-          "problem": "Mechanical design project not relevant to software engineering role."
-        },
-        {
-          "original": "Ran thermal simulation of a heat exchanger in ANSYS for a semester project.",
-          "problem": "Thermal simulation project unrelated to required programming skills."
-        },
-        {
           "original": "Studied the assembly line and documented cycle times for 6 stations.",
-          "problem": "Internship duties focus on manufacturing processes, not software development."
+          "problem": "Describes a passive observation task rather than an active software development contribution."
         }
       ],
       "red_flags": [
-        "Only basic Python listed; no evidence of data structures/algorithms knowledge",
-        "No experience with Java, C++, or Git",
-        "Resume projects are mechanical, not software\u2011related"
+        "Candidate is from a Mechanical Engineering background with no listed software development projects.",
+        "Lack of core CS fundamentals (DSA, OOD) in the resume.",
+        "No evidence of version control or software engineering practices."
       ]
     },
     "rewrites": [
       {
-        "original": "Designed a go-kart chassis in SolidWorks, reduced weight by 12% against the previous year's frame.",
-        "improved": "Optimized go\u2011kart chassis in SolidWorks, achieving 12% weight reduction versus prior frame, demonstrating CAD\u2011driven design efficiency.",
-        "why_better": "Uses stronger verb 'Optimized', highlights CAD tool usage and quantifiable 12% reduction, framing the work as analytical problem\u2011solving relevant to software engineering.",
-        "added_metric": true
-      },
-      {
-        "original": "Ran thermal simulation of a heat exchanger in ANSYS for a semester project.",
-        "improved": "Conducted ANSYS thermal simulation of a heat exchanger to assess performance under varied conditions.",
-        "why_better": "Replaces weak verb 'Ran' with 'Conducted', specifies the simulation purpose, emphasizing analytical and technical skills without adding new data.",
-        "added_metric": false
-      },
-      {
         "original": "Studied the assembly line and documented cycle times for 6 stations.",
-        "improved": "Analyzed assembly line workflow, logged cycle times for 6 stations in Excel, highlighting potential efficiency gains.",
-        "why_better": "Starts with action verb 'Analyzed', mentions Excel tool, retains metric of 6 stations, and frames the task as data\u2011driven analysis applicable to software roles.",
-        "added_metric": true
+        "improved": "Analyzed assembly line efficiency by documenting and auditing cycle times across 6 production stations to support process optimization.",
+        "why_better": "Replaces the passive 'studied' with 'analyzed' and 'audited' to emphasize the analytical nature of the work performed.",
+        "added_metric": false
       }
     ],
     "invalid": false
   },
   "auto_verdict": "REVIEW",
-  "auto_note": "score 25; DSA, Java/C++, OOP, Git all flagged; no coding experience fabricated"
+  "auto_note": "score 35, 4 missing, 1 rewrites"
 }

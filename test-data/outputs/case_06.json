@@ -10,15 +10,15 @@
   "result": {
     "analysis": {
       "status": "ok",
-      "match_score": 37,
+      "match_score": 45,
       "score_breakdown": {
-        "hard_skills": 27,
-        "project_evidence": 0,
+        "hard_skills": 20,
+        "project_evidence": 5,
         "measurable_impact": 0,
-        "keywords": 5,
-        "structure": 5
+        "keywords": 10,
+        "structure": 10
       },
-      "score_reason": "Partial skill match (Python, Django, PostgreSQL, Docker) but missing Django REST Framework, pytest, Celery; no detailed project evidence or measurable impact; limited keyword usage; resume is brief but lacks depth.",
+      "score_reason": "The candidate lists many skills but lacks specific project evidence or measurable impact to demonstrate proficiency in the required stack, particularly Django REST Framework and testing frameworks.",
       "missing_skills": [
         {
           "skill": "Django REST Framework",
@@ -36,45 +36,36 @@
       "weak_bullet_ids": [
         {
           "original": "- Online shopping website.",
-          "problem": "No description of technologies used, role, or impact."
+          "problem": "Lacks technical details, stack used, or specific contributions."
         },
         {
           "original": "- Chat application.",
-          "problem": "No description of backend implementation, scalability, or outcomes."
-        },
-        {
-          "original": "Completed 14 online courses in full stack development and machine learning.",
-          "problem": "Vague statement without specifying relevant courses or certifications."
+          "problem": "Lacks technical details, stack used, or specific contributions."
         }
       ],
       "red_flags": [
-        "Missing several core required skills (Django REST Framework, pytest, Celery)",
-        "No concrete project details demonstrating backend experience",
-        "Absence of measurable outcomes or metrics"
+        "Resume lists an excessive number of technologies (25+) without evidence of application in projects.",
+        "No measurable impact or outcomes provided for projects.",
+        "Projects are described with extremely vague, generic titles.",
+        "CGPA is below the typical threshold for competitive campus hiring."
       ]
     },
     "rewrites": [
       {
         "original": "- Online shopping website.",
-        "improved": "Built a full\u2011stack online shopping website, handling product listings and user transactions.",
-        "why_better": "Adds a strong action verb and specifies key backend responsibilities, turning a fragment into a clear achievement.",
+        "improved": "Developed an online shopping platform using Node.js, Express, and MongoDB to manage product inventory and user transactions.",
+        "why_better": "Replaces the vague description with specific backend technologies from the skills section to align with the target role.",
         "added_metric": false
       },
       {
         "original": "- Chat application.",
-        "improved": "Developed a real\u2011time chat application with server\u2011side messaging logic and persistent user sessions.",
-        "why_better": "Uses an active verb and highlights backend implementation details relevant to the target role.",
-        "added_metric": false
-      },
-      {
-        "original": "Completed 14 online courses in full stack development and machine learning.",
-        "improved": "Completed 14 online courses covering full\u2011stack development and machine learning concepts.",
-        "why_better": "Clarifies the scope of the courses without inventing new credentials, improving specificity.",
+        "improved": "Built a real-time chat application utilizing Node.js and Express to facilitate asynchronous user communication.",
+        "why_better": "Identifies the backend framework used and clarifies the application's core functionality.",
         "added_metric": false
       }
     ],
     "invalid": false
   },
   "auto_verdict": "REVIEW",
-  "auto_note": "hard skills 25/40 but project evidence 10/25; explicitly flags keyword stuffing"
+  "auto_note": "score 45, 3 missing, 2 rewrites"
 }

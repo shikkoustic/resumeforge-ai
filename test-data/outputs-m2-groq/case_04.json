@@ -1,0 +1,105 @@
+{
+  "case": {
+    "no": 4,
+    "type": "Normal",
+    "resume": "resume_E_data_analyst.txt",
+    "jd": "jd_frontend_intern.txt",
+    "short_input": "Data analyst resume vs Frontend Intern JD",
+    "expected": "Low score; most frontend skills listed as missing"
+  },
+  "result": {
+    "analysis": {
+      "status": "ok",
+      "match_score": 29,
+      "score_breakdown": {
+        "hard_skills": 6,
+        "project_evidence": 0,
+        "measurable_impact": 15,
+        "keywords": 0,
+        "structure": 8
+      },
+      "score_reason": "Core frontend skills are absent; resume shows strong data\u2011analysis work with measurable impact but no relevant projects or keywords for the frontend intern role.",
+      "missing_skills": [
+        {
+          "skill": "JavaScript fundamentals",
+          "jd_evidence": "Strong JavaScript fundamentals and hands-on experience with React"
+        },
+        {
+          "skill": "React",
+          "jd_evidence": "Strong JavaScript fundamentals and hands-on experience with React"
+        },
+        {
+          "skill": "TypeScript",
+          "jd_evidence": "Experience with TypeScript in a real project"
+        },
+        {
+          "skill": "REST API integration",
+          "jd_evidence": "Familiarity with REST API integration and handling asynchronous state"
+        },
+        {
+          "skill": "Responsive CSS",
+          "jd_evidence": "Working knowledge of responsive CSS and cross-browser testing"
+        },
+        {
+          "skill": "Cross\u2011browser testing",
+          "jd_evidence": "Working knowledge of responsive CSS and cross-browser testing"
+        },
+        {
+          "skill": "Unit testing with Jest",
+          "jd_evidence": "Exposure to unit testing with Jest or a similar framework"
+        }
+      ],
+      "weak_bullet_ids": [
+        {
+          "original": "Analysed 3 years of campus placement data (4,200 records) in Python and pandas, and published a Tableau dashboard used by the placement cell.",
+          "problem": "Irrelevant to frontend development; showcases data analysis instead of UI skills."
+        },
+        {
+          "original": "Built a churn prediction model in scikit-learn reaching 0.81 ROC-AUC on a public telecom dataset.",
+          "problem": "Focuses on machine\u2011learning, not applicable to the frontend intern role."
+        },
+        {
+          "original": "Wrote 40+ SQL queries against a PostgreSQL warehouse to build weekly sales reports.",
+          "problem": "Backend/data\u2011analysis task; does not demonstrate required frontend competencies."
+        },
+        {
+          "original": "Automated a manual Excel report in Python, saving roughly 6 hours per week.",
+          "problem": "Automation of Excel reports is unrelated to building web dashboards with React."
+        }
+      ],
+      "red_flags": [
+        "No JavaScript/React/TypeScript experience despite being a frontend role",
+        "Resume emphasizes data\u2011analysis and backend skills, lacking any frontend project or technology exposure"
+      ]
+    },
+    "rewrites": [
+      {
+        "original": "Analysed 3 years of campus placement data (4,200 records) in Python and pandas, and published a Tableau dashboard used by the placement cell.",
+        "improved": "Designed a Tableau dashboard visualizing 3 years of placement data (4,200 records) after processing with Python pandas, enabling the placement cell to monitor trends.",
+        "why_better": "Uses a strong verb, emphasizes UI\u2011focused dashboard creation, and quantifies data volume, showing relevance to frontend visualization tasks.",
+        "added_metric": true
+      },
+      {
+        "original": "Built a churn prediction model in scikit-learn reaching 0.81 ROC-AUC on a public telecom dataset.",
+        "improved": "Developed a churn prediction model with scikit-learn achieving 0.81 ROC\u2011AUC, providing actionable insights that could inform user\u2011interface prioritization.",
+        "why_better": "Highlights analytical work that can guide UI decisions, uses a precise verb, and retains the concrete performance metric.",
+        "added_metric": true
+      },
+      {
+        "original": "Wrote 40+ SQL queries against a PostgreSQL warehouse to build weekly sales reports.",
+        "improved": "Crafted 40+ SQL queries on PostgreSQL to extract data for weekly sales reports, supporting timely business decisions.",
+        "why_better": "Starts with an active verb, frames data extraction as support for decision\u2011making, and keeps the measurable query count.",
+        "added_metric": true
+      },
+      {
+        "original": "Automated a manual Excel report in Python, saving roughly 6 hours per week.",
+        "improved": "Automated a recurring Excel report using Python, reducing manual effort by ~6 hours weekly.",
+        "why_better": "Uses a stronger verb, clarifies automation scope, and retains the time\u2011saving metric, showing efficiency impact.",
+        "added_metric": true
+      }
+    ],
+    "invalid": false
+  },
+  "auto_verdict": "REVIEW",
+  "auto_note": "score 15; all 6 frontend skills listed missing; no web experience invented"
+}

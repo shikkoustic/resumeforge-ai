@@ -3,7 +3,8 @@ NAME: Grounded bullet rewriting
 STEP IN WORKFLOW: Step 2 of 2. Consumes P1's weak_bullet_ids and missing_skills.
 PURPOSE: Rewrite only the weak resume bullets P1 flagged, using only facts already in the
 resume.
-TOOL/MODEL: Gemini 2.5 Flash (Google AI Studio API)
+TOOL/MODEL: gemini-3.1-flash-lite (Google AI Studio API), with
+            openai/gpt-oss-120b on Groq as fallback
 SETTINGS: temperature 0.2, response_mime_type application/json
 VERSION: v3
 

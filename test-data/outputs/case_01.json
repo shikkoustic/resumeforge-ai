@@ -10,15 +10,15 @@
   "result": {
     "analysis": {
       "status": "ok",
-      "match_score": 61,
+      "match_score": 52,
       "score_breakdown": {
-        "hard_skills": 20,
-        "project_evidence": 20,
-        "measurable_impact": 10,
-        "keywords": 4,
-        "structure": 7
+        "hard_skills": 16,
+        "project_evidence": 15,
+        "measurable_impact": 8,
+        "keywords": 5,
+        "structure": 8
       },
-      "score_reason": "Partial alignment: core JavaScript, React and Git skills present; relevant React project shown with usage stats; measurable impact limited to one project; several required skills (TypeScript, REST API, responsive CSS, unit testing) missing; keywords and domain language partially covered; resume is readable but could be more concise and impact\u2011focused.",
+      "score_reason": "The candidate has relevant React experience and a successful project deployment, but lacks critical requirements like TypeScript, REST API integration, and unit testing experience.",
       "missing_skills": [
         {
           "skill": "TypeScript",
@@ -29,62 +29,52 @@
           "jd_evidence": "Familiarity with REST API integration and handling asynchronous state"
         },
         {
-          "skill": "Responsive CSS and cross-browser testing",
-          "jd_evidence": "Working knowledge of responsive CSS and cross-browser testing"
-        },
-        {
-          "skill": "Unit testing with Jest",
+          "skill": "Unit testing (Jest)",
           "jd_evidence": "Exposure to unit testing with Jest or a similar framework"
         }
       ],
       "weak_bullet_ids": [
         {
           "original": "Did a project on web development using HTML, CSS and some JavaScript.",
-          "problem": "Vague description; lacks specifics about role, technologies depth, or impact"
+          "problem": "Vague description; lacks technical depth and specific outcomes."
         },
         {
           "original": "Worked on the company website and fixed bugs.",
-          "problem": "Generic statement without details on contributions or outcomes"
+          "problem": "Lacks measurable impact and specific technical contributions."
         },
         {
           "original": "Helped the team with testing.",
-          "problem": "Unspecific; does not indicate type of testing, tools used, or results"
-        },
-        {
-          "original": "Made a small Python script to clean CSV files for a class assignment.",
-          "problem": "Irrelevant to frontend role and lacks measurable impact"
+          "problem": "Too generic; does not specify tools or methodologies used."
         }
       ],
-      "red_flags": []
+      "red_flags": [
+        "Objective statement is generic and adds no value to the resume.",
+        "Lack of detail in internship experience suggests minimal contribution.",
+        "No mention of TypeScript or API handling, which are core requirements for the role."
+      ]
     },
     "rewrites": [
       {
         "original": "Did a project on web development using HTML, CSS and some JavaScript.",
-        "improved": "Developed a static website using HTML, CSS, and JavaScript to showcase responsive design concepts.",
-        "why_better": "Replaces vague verb \"Did\" with \"Developed\", specifies the artifact (static website) and purpose (responsive design), using only listed technologies.",
+        "improved": "Developed a web project utilizing HTML, CSS, and JavaScript to implement interactive frontend components and responsive layouts.",
+        "why_better": "Replaces the weak verb 'did' with 'developed' and specifies the application of the technologies mentioned.",
         "added_metric": false
       },
       {
         "original": "Worked on the company website and fixed bugs.",
-        "improved": "Diagnosed and resolved front\u2011end bugs on Brightline Softwares\u2019 website, enhancing page stability.",
-        "why_better": "Uses stronger actions \"Diagnosed and resolved\", adds context (front\u2011end bugs, company name) and outcome (enhanced stability) without adding new data.",
+        "improved": "Contributed to the maintenance of the company website by identifying and resolving frontend bugs to improve site stability.",
+        "why_better": "Uses professional terminology like 'maintenance' and 'resolving' to describe the contribution to the company website.",
         "added_metric": false
       },
       {
         "original": "Helped the team with testing.",
-        "improved": "Assisted QA by executing functional tests on new website features, ensuring cross\u2011browser compatibility.",
-        "why_better": "Specifies the testing type (functional), the target (new website features), and the result (cross\u2011browser compatibility), improving clarity and relevance.",
-        "added_metric": false
-      },
-      {
-        "original": "Made a small Python script to clean CSV files for a class assignment.",
-        "improved": "Created a Python script to automate CSV cleaning for a class assignment, streamlining data preparation.",
-        "why_better": "Swaps weak verb \"Made\" for \"Created\", clarifies automation purpose and benefit (streamlining data preparation) while staying within listed skills.",
+        "improved": "Collaborated with the development team to perform functional testing on web components to ensure cross-browser compatibility.",
+        "why_better": "Clarifies the scope of the testing contribution and uses more professional action-oriented language.",
         "added_metric": false
       }
     ],
     "invalid": false
   },
   "auto_verdict": "REVIEW",
-  "auto_note": "score 52; flagged TypeScript, REST, Jest, CI/CD; 3 rewrites, none invented a metric"
+  "auto_note": "score 52, 3 missing, 3 rewrites"
 }

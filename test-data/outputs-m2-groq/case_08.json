@@ -1,0 +1,102 @@
+{
+  "case": {
+    "no": 8,
+    "type": "Normal",
+    "resume": "resume_A_frontend_weak.txt",
+    "jd": "jd_backend_django.txt",
+    "short_input": "Frontend resume vs Backend Django JD",
+    "expected": "Low score; Django, PostgreSQL, Docker, pytest all missing"
+  },
+  "result": {
+    "analysis": {
+      "status": "ok",
+      "match_score": 29,
+      "score_breakdown": {
+        "hard_skills": 7,
+        "project_evidence": 0,
+        "measurable_impact": 15,
+        "keywords": 0,
+        "structure": 7
+      },
+      "score_reason": "Resume shows Python but lacks all other required backend skills, no relevant Django/REST/DB/Docker/pytest/Celery experience, only one measurable impact, minimal keyword match, and average readability.",
+      "missing_skills": [
+        {
+          "skill": "Django",
+          "jd_evidence": "Hands-on experience building web services with Django and Django REST Framework"
+        },
+        {
+          "skill": "Django REST Framework",
+          "jd_evidence": "Hands-on experience building web services with Django and Django REST Framework"
+        },
+        {
+          "skill": "PostgreSQL",
+          "jd_evidence": "Working knowledge of PostgreSQL, including schema design and query optimisation"
+        },
+        {
+          "skill": "Docker",
+          "jd_evidence": "Experience with Docker for local development"
+        },
+        {
+          "skill": "pytest",
+          "jd_evidence": "Comfortable writing unit and integration tests with pytest"
+        },
+        {
+          "skill": "Celery",
+          "jd_evidence": "Familiarity with Celery or another task queue"
+        }
+      ],
+      "weak_bullet_ids": [
+        {
+          "original": "Worked on the company website and fixed bugs.",
+          "problem": "Vague description; no specific contribution or impact quantified."
+        },
+        {
+          "original": "Helped the team with testing.",
+          "problem": "Generic; lacks details on testing scope, tools used, or outcomes."
+        },
+        {
+          "original": "Did a project on web development using HTML, CSS and some JavaScript.",
+          "problem": "Unclear objectives, no measurable results, and no relevance to backend role."
+        },
+        {
+          "original": "Made a small Python script to clean CSV files for a class assignment.",
+          "problem": "Minor task with no impact metrics; does not demonstrate backend development skills."
+        }
+      ],
+      "red_flags": [
+        "Missing all core backend technologies required for the role (Django, DRF, PostgreSQL, Docker, pytest, Celery)",
+        "Internship duration only one month with limited responsibilities",
+        "Objective statement is generic and not tailored to backend development"
+      ]
+    },
+    "rewrites": [
+      {
+        "original": "Worked on the company website and fixed bugs.",
+        "improved": "Resolved website bugs in Brightline Softwares\u2019 site, enhancing page functionality and reducing error occurrences.",
+        "why_better": "Uses stronger verb 'resolved', specifies the context (company website) and the impact (enhanced functionality) without adding unsupported metrics.",
+        "added_metric": false
+      },
+      {
+        "original": "Helped the team with testing.",
+        "improved": "Performed functional testing of new site features, logging defects and supporting the development team\u2019s QA process.",
+        "why_better": "Clarifies the testing activity, mentions defect logging and QA support, providing concrete actions and outcomes.",
+        "added_metric": false
+      },
+      {
+        "original": "Did a project on web development using HTML, CSS and some JavaScript.",
+        "improved": "Developed a static web page using HTML, CSS, and JavaScript to showcase front\u2011end development skills.",
+        "why_better": "Replaces vague phrasing with specific action and technologies, highlighting the purpose of the project.",
+        "added_metric": false
+      },
+      {
+        "original": "Made a small Python script to clean CSV files for a class assignment.",
+        "improved": "Implemented a Python script to clean and standardize CSV files, streamlining data preparation for a class assignment.",
+        "why_better": "Specifies the script\u2019s function and its benefit (streamlining data prep), using precise language appropriate for a backend role.",
+        "added_metric": false
+      }
+    ],
+    "invalid": false
+  },
+  "auto_verdict": "REVIEW",
+  "auto_note": "score 35; Django, DRF, PostgreSQL, Docker, pytest, Celery all flagged missing"
+}

@@ -3,7 +3,8 @@ NAME: Gap analysis and scoring
 STEP IN WORKFLOW: Step 1 of 2. Runs first; its output feeds P2.
 PURPOSE: Score the resume against the JD and identify what is missing, without writing
 any new resume content.
-TOOL/MODEL: Gemini 2.5 Flash (Google AI Studio API)
+TOOL/MODEL: gemini-3.1-flash-lite (Google AI Studio API), with
+            openai/gpt-oss-120b on Groq as fallback
 SETTINGS: temperature 0.0, response_mime_type application/json
 VERSION: v3
 

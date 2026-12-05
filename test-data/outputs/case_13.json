@@ -18,10 +18,13 @@
         "keywords": 0,
         "structure": 0
       },
-      "score_reason": "Resume content is not a professional resume",
+      "score_reason": "The provided resume is a recipe for Rajma Chawal and does not contain any professional engineering experience, skills, or education relevant to a Frontend Engineer Intern role.",
       "missing_skills": [],
       "weak_bullet_ids": [],
-      "red_flags": []
+      "red_flags": [
+        "Resume content is entirely unrelated to the job description",
+        "No technical skills or engineering background provided"
+      ]
     },
     "rewrites": [],
     "invalid": true

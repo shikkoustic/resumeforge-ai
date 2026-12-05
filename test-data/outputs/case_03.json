@@ -10,39 +10,46 @@
   "result": {
     "analysis": {
       "status": "ok",
-      "match_score": 97,
+      "match_score": 92,
       "score_breakdown": {
         "hard_skills": 40,
         "project_evidence": 25,
         "measurable_impact": 15,
-        "keywords": 8,
-        "structure": 9
+        "keywords": 7,
+        "structure": 5
       },
-      "score_reason": "Strong alignment on core hard skills, relevant projects/internship, and measurable impact. Minor gaps in specific sub\u2011skills (joins/window functions, Power BI, pivot tables, lookups) and a few missing role\u2011specific keywords reduce keyword score slightly.",
+      "score_reason": "The candidate demonstrates strong alignment with the JD requirements, possessing all core technical skills and providing quantifiable evidence of impact in both projects and internships.",
       "missing_skills": [
         {
-          "skill": "joins, window functions and aggregation",
-          "jd_evidence": "Strong SQL, including joins, window functions and aggregation"
+          "skill": "A/B testing",
+          "jd_evidence": "Exposure to basic statistics or A/B testing"
         },
         {
-          "skill": "Power BI",
-          "jd_evidence": "Experience building dashboards in Tableau or Power BI"
-        },
-        {
-          "skill": "pivot tables",
-          "jd_evidence": "Advanced Excel including pivot tables and lookups"
-        },
-        {
-          "skill": "lookups",
-          "jd_evidence": "Advanced Excel including pivot tables and lookups"
+          "skill": "Cloud data warehouse",
+          "jd_evidence": "Familiarity with a cloud data warehouse"
         }
       ],
-      "weak_bullet_ids": [],
-      "red_flags": []
+      "weak_bullet_ids": [
+        {
+          "original": "Ability to present findings clearly to non-technical stakeholders",
+          "problem": "The resume lacks a specific bullet point demonstrating experience or success in presenting data insights to non-technical stakeholders."
+        }
+      ],
+      "red_flags": [
+        "Lack of explicit mention of communication or stakeholder management experience",
+        "No mention of specific SQL advanced features like window functions despite JD requirement"
+      ]
     },
-    "rewrites": [],
+    "rewrites": [
+      {
+        "original": "Ability to present findings clearly to non-technical stakeholders",
+        "improved": "Developed a Tableau dashboard for the placement cell to visualize and communicate insights from 4,200 campus placement records to stakeholders.",
+        "why_better": "Connects the technical project work to the outcome of supporting the placement cell, demonstrating practical application of data communication.",
+        "added_metric": false
+      }
+    ],
     "invalid": false
   },
   "auto_verdict": "REVIEW",
-  "auto_note": "score 92; hard skills 40/40 and impact 15/15; only the stakeholder-communication requirement missing"
+  "auto_note": "score 92, 2 missing, 1 rewrites"
 }

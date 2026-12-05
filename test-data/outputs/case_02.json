@@ -10,29 +10,42 @@
   "result": {
     "analysis": {
       "status": "ok",
-      "match_score": 95,
+      "match_score": 92,
       "score_breakdown": {
-        "hard_skills": 35,
+        "hard_skills": 40,
         "project_evidence": 25,
         "measurable_impact": 15,
-        "keywords": 10,
-        "structure": 10
+        "keywords": 7,
+        "structure": 5
       },
-      "score_reason": "Strong alignment with required skills, solid project/internship evidence, clear measurable impact, good use of keywords, and well\u2011structured resume. Only missing explicit mention of cross\u2011browser testing.",
+      "score_reason": "The candidate is a strong match for the role, demonstrating proficiency in all required hard skills and providing quantifiable impact metrics for projects and internships.",
       "missing_skills": [
         {
-          "skill": "cross-browser testing",
-          "jd_evidence": "Working knowledge of responsive CSS and cross-browser testing"
+          "skill": "CI/CD pipelines",
+          "jd_evidence": "Basic understanding of CI/CD pipelines"
         }
       ],
-      "weak_bullet_ids": [],
+      "weak_bullet_ids": [
+        {
+          "original": "Developed a Next.js portfolio site with 94 Lighthouse performance score.",
+          "problem": "Lacks context on the complexity of the site or specific technical challenges overcome."
+        }
+      ],
       "red_flags": [
-        "Missing explicit mention of cross-browser testing skill"
+        "Resume lacks a dedicated 'Education' section header, though information is present.",
+        "Missing explicit mention of CI/CD pipeline experience despite listing GitHub Actions."
       ]
     },
-    "rewrites": [],
+    "rewrites": [
+      {
+        "original": "Developed a Next.js portfolio site with 94 Lighthouse performance score.",
+        "improved": "Engineered a high-performance Next.js portfolio site, achieving a 94 Lighthouse performance score through optimized rendering and asset management.",
+        "why_better": "Uses stronger action verbs and clarifies that the score was achieved through technical optimization.",
+        "added_metric": false
+      }
+    ],
     "invalid": false
   },
   "auto_verdict": "REVIEW",
-  "auto_note": "score 92 correct, but red flag claims the May-July 2025 internship is 'in the future' - it is Nov 2026"
+  "auto_note": "score 92, 1 missing, 1 rewrites"
 }

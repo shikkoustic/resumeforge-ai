@@ -140,7 +140,8 @@ def prompt_sheet(path: Path, step: str, purpose: str, settings: str,
         <tr><th>Step in the workflow</th><td>{html.escape(step)}</td></tr>
         <tr><th>Purpose</th><td>{html.escape(purpose)}</td></tr>
         <tr><th>Tool and model</th><td>Google AI Studio API ·
-            <code>openai/gpt-oss-120b</code> (Groq)</td></tr>
+            <code>gemini-3.1-flash-lite</code>, with <code>openai/gpt-oss-120b</code>
+            on Groq as fallback</td></tr>
         <tr><th>Settings</th><td>{html.escape(settings)}</td></tr>
         <tr><th>Examples included</th><td>{html.escape(n_examples)}</td></tr>
         <tr><th>Output format</th><td>Raw JSON against the schema in the system prompt</td></tr>

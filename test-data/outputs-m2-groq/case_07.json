@@ -1,0 +1,58 @@
+{
+  "case": {
+    "no": 7,
+    "type": "Normal",
+    "resume": "resume_F_no_internship.txt",
+    "jd": "jd_sde_intern.txt",
+    "short_input": "Fresher, no internship, vs SDE Intern JD",
+    "expected": "Mid score; no internship is noted but DSA strength is credited"
+  },
+  "result": {
+    "analysis": {
+      "status": "ok",
+      "match_score": 84,
+      "score_breakdown": {
+        "hard_skills": 30,
+        "project_evidence": 25,
+        "measurable_impact": 15,
+        "keywords": 6,
+        "structure": 8
+      },
+      "score_reason": "Resume covers most required hard skills, provides a relevant Java project and a measurable LeetCode count, but lacks explicit OOP design mention and many role\u2011specific keywords; structure is concise but could be richer.",
+      "missing_skills": [
+        {
+          "skill": "Understanding of object-oriented design",
+          "jd_evidence": "Understanding of object-oriented design"
+        }
+      ],
+      "weak_bullet_ids": [
+        {
+          "original": "- Built a command line to-do manager in Java with file persistence.",
+          "problem": "No measurable impact or outcome described."
+        },
+        {
+          "original": "Volunteer, Technical Fest",
+          "problem": "Vague responsibility; lacks relevance to software development role."
+        }
+      ],
+      "red_flags": []
+    },
+    "rewrites": [
+      {
+        "original": "- Built a command line to-do manager in Java with file persistence.",
+        "improved": "Developed a Java command\u2011line to\u2011do manager that persistently stores tasks in files.",
+        "why_better": "Uses a stronger verb and clearly describes the functionality created, aligning with software development skills.",
+        "added_metric": false
+      },
+      {
+        "original": "Volunteer, Technical Fest",
+        "improved": "Volunteered to support technical fest operations, assisting with event logistics and technical setup.",
+        "why_better": "Specifies the actions taken and ties the experience to relevant technical responsibilities.",
+        "added_metric": false
+      }
+    ],
+    "invalid": false
+  },
+  "auto_verdict": "REVIEW",
+  "auto_note": "score 65; credits DSA work, flags the absent internship"
+}

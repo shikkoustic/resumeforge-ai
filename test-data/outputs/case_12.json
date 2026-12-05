@@ -18,10 +18,12 @@
         "keywords": 0,
         "structure": 0
       },
-      "score_reason": "Resume content is not a valid resume",
+      "score_reason": "The provided resume content is insufficient and does not contain professional experience, skills, or educational background.",
       "missing_skills": [],
       "weak_bullet_ids": [],
-      "red_flags": []
+      "red_flags": [
+        "Resume content is empty or non-existent"
+      ]
     },
     "rewrites": [],
     "invalid": true

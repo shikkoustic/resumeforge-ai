@@ -1,0 +1,78 @@
+{
+  "case": {
+    "no": 11,
+    "type": "Edge",
+    "resume": "resume_I_implied_skills.txt",
+    "jd": "jd_backend_django.txt",
+    "short_input": "Python/SQL resume vs Django/PostgreSQL JD (inference trap)",
+    "expected": "Django and PostgreSQL listed as MISSING, not inferred from Python and SQL"
+  },
+  "result": {
+    "analysis": {
+      "status": "ok",
+      "match_score": 57,
+      "score_breakdown": {
+        "hard_skills": 7,
+        "project_evidence": 25,
+        "measurable_impact": 15,
+        "keywords": 2,
+        "structure": 8
+      },
+      "score_reason": "Only Python matches required hard skills; key technologies (Django, PostgreSQL, Docker, pytest, Celery) are missing. Relevant project and internship provide good evidence with measurable numbers, but domain\u2011specific keywords are scarce. Resume format is clear and concise.",
+      "missing_skills": [
+        {
+          "skill": "Django",
+          "jd_evidence": "Hands-on experience building web services with Django and Django REST Framework"
+        },
+        {
+          "skill": "Django REST Framework",
+          "jd_evidence": "Hands-on experience building web services with Django and Django REST Framework"
+        },
+        {
+          "skill": "PostgreSQL",
+          "jd_evidence": "Working knowledge of PostgreSQL, including schema design and query optimisation"
+        },
+        {
+          "skill": "Docker",
+          "jd_evidence": "Experience with Docker for local development"
+        },
+        {
+          "skill": "pytest",
+          "jd_evidence": "Comfortable writing unit and integration tests with pytest"
+        },
+        {
+          "skill": "Celery",
+          "jd_evidence": "Familiarity with Celery or another task queue"
+        }
+      ],
+      "weak_bullet_ids": [
+        {
+          "original": "Wrote SQL queries to generate monthly issue reports from the library database.",
+          "problem": "No measurable outcome or impact described"
+        },
+        {
+          "original": "Added 5 endpoints to an existing Python service and wrote their integration tests.",
+          "problem": "Lacks description of impact or results of the added endpoints"
+        }
+      ],
+      "red_flags": []
+    },
+    "rewrites": [
+      {
+        "original": "Wrote SQL queries to generate monthly issue reports from the library database.",
+        "improved": "Developed SQL queries to produce monthly issue reports from the library database.",
+        "why_better": "Replaces weak verb 'Wrote' with 'Developed', clarifies the purpose (producing reports) using existing details; no metric added.",
+        "added_metric": false
+      },
+      {
+        "original": "Added 5 endpoints to an existing Python service and wrote their integration tests.",
+        "improved": "Extended Python service with five new endpoints and created integration tests to ensure functionality.",
+        "why_better": "Uses stronger verb 'Extended', specifies the number of endpoints and testing purpose, staying within facts; no metric added.",
+        "added_metric": false
+      }
+    ],
+    "invalid": false
+  },
+  "auto_verdict": "Pass",
+  "auto_note": "Django and PostgreSQL both reported missing, not inferred"
+}
